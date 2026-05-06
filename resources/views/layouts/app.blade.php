@@ -123,26 +123,28 @@
 </head>
 <body class="bg-gray-50">
     <!-- Navigation -->
-    <nav class="bg-white/90 backdrop-blur-md shadow-md sticky top-0 z-50 border-b border-white/10">
+    <nav class="sticky top-0 z-50 backdrop-blur-md shadow-md border-b border-indigo-200/40"
+         style="background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(238,242,255,0.88));">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <div class="flex items-center">
-                    <a href="{{ route('home') }}" class="text-2xl font-bold text-blue-600">
+                    <a href="{{ route('home') }}" class="text-2xl font-bold text-indigo-700">
                         <i class="fas fa-shopping-bag"></i> VentasEcommerce
                     </a>
                 </div>
 
                 <div class="hidden md:flex items-center space-x-8">
-                    <a href="{{ route('products.index') }}" class="text-gray-700 hover:text-blue-600">Productos</a>
-                    <a href="{{ route('categories.index') }}" class="text-gray-700 hover:text-blue-600">Categorías</a>
+                    <a href="{{ route('products.index') }}" class="text-slate-700 hover:text-indigo-700 font-medium">Productos</a>
+                    <a href="{{ route('categories.index') }}" class="text-slate-700 hover:text-indigo-700 font-medium">Categorías</a>
                     <form action="{{ route('products.search') }}" method="GET" class="relative">
-                        <input type="text" name="q" placeholder="Buscar..." class="px-4 py-2 border rounded-lg w-64">
+                        <input type="text" name="q" placeholder="Buscar..."
+                               class="px-4 py-2 border border-indigo-200 bg-white/90 text-slate-800 placeholder:text-slate-500 rounded-lg w-64 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-300">
                     </form>
                 </div>
 
                 <div class="flex items-center space-x-4">
                     @auth
-                        <a href="{{ route('cart.index') }}" class="relative text-gray-700 hover:text-blue-600">
+                        <a href="{{ route('cart.index') }}" class="relative text-slate-700 hover:text-indigo-700">
                             <i class="fas fa-shopping-cart text-xl"></i>
                             @if(auth()->user()->cart && auth()->user()->cart->items->count() > 0)
                                 <span class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">
@@ -151,7 +153,7 @@
                             @endif
                         </a>
                         <div class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
-                            <button class="text-gray-700 hover:text-blue-600 flex items-center space-x-2">
+                            <button class="text-slate-700 hover:text-indigo-700 flex items-center space-x-2">
                                 <i class="fas fa-user"></i>
                                 <span>{{ auth()->user()->name }}</span>
                             </button>
@@ -166,8 +168,8 @@
                         </div>
                     @endauth
                     @guest
-                        <a href="{{ route('login') }}" class="text-gray-700 hover:text-blue-600">Iniciar Sesión</a>
-                        <a href="{{ route('register') }}" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Registrarse</a>
+                        <a href="{{ route('login') }}" class="text-slate-700 hover:text-indigo-700 font-medium">Iniciar Sesión</a>
+                        <a href="{{ route('register') }}" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 shadow-sm">Registrarse</a>
                     @endguest
                 </div>
             </div>
