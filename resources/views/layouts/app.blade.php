@@ -7,10 +7,123 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --brand-bg: #080b1a;
+            --brand-surface: #161a33;
+            --brand-surface-soft: #231b3f;
+            --brand-border: #3a3f74;
+            --brand-text: #ede9fe;
+            --brand-muted: #c7d2fe;
+            --brand-primary: #4f46e5;
+            --brand-primary-hover: #6d28d9;
+        }
+
+        body {
+            background: radial-gradient(circle at 12% 14%, rgba(124, 58, 237, 0.22), transparent 33%),
+                        radial-gradient(circle at 88% 22%, rgba(37, 99, 235, 0.22), transparent 33%),
+                        radial-gradient(circle at 50% 90%, rgba(76, 29, 149, 0.18), transparent 30%),
+                        var(--brand-bg) !important;
+            color: var(--brand-text);
+        }
+
+        .bg-white,
+        .bg-gray-50,
+        .bg-gray-100 {
+            background-color: var(--brand-surface) !important;
+        }
+
+        .border,
+        .border-gray-100,
+        .border-gray-200,
+        .border-gray-300 {
+            border-color: var(--brand-border) !important;
+        }
+
+        .text-gray-900,
+        .text-gray-800,
+        .text-gray-700,
+        .text-gray-600,
+        .text-gray-500,
+        .text-gray-400 {
+            color: var(--brand-muted) !important;
+        }
+
+        .text-blue-600,
+        .text-blue-700,
+        .text-blue-500 {
+            color: #c7d2fe !important;
+        }
+
+        .bg-blue-600,
+        .bg-blue-700,
+        .bg-blue-800 {
+            background-color: var(--brand-primary) !important;
+        }
+
+        .from-blue-500,
+        .from-blue-600,
+        .from-blue-700,
+        .from-blue-800 {
+            --tw-gradient-from: #6d28d9 var(--tw-gradient-from-position) !important;
+            --tw-gradient-to: rgb(109 40 217 / 0) var(--tw-gradient-to-position) !important;
+            --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+        }
+
+        .via-blue-500,
+        .via-blue-600,
+        .via-blue-700 {
+            --tw-gradient-to: rgb(79 70 229 / 0) var(--tw-gradient-to-position) !important;
+            --tw-gradient-stops: var(--tw-gradient-from), #4f46e5 var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+        }
+
+        .to-blue-500,
+        .to-blue-600,
+        .to-blue-700,
+        .to-blue-800,
+        .to-blue-900 {
+            --tw-gradient-to: #1e3a8a var(--tw-gradient-to-position) !important;
+        }
+
+        .hover\:bg-blue-700:hover,
+        .hover\:bg-blue-900:hover,
+        .hover\:bg-blue-500:hover {
+            background-color: var(--brand-primary-hover) !important;
+        }
+
+        .bg-gradient-to-r,
+        .bg-gradient-to-br {
+            filter: saturate(0.9);
+        }
+
+        .hover\:text-blue-600:hover,
+        .hover\:text-blue-700:hover {
+            color: #ddd6fe !important;
+        }
+
+        input,
+        select,
+        textarea {
+            background-color: #0f0a1d !important;
+            color: #f5f3ff !important;
+            border-color: var(--brand-border) !important;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #a78bfa !important;
+        }
+
+        .shadow-md,
+        .shadow-lg,
+        .shadow-xl {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
+        }
+    </style>
 </head>
 <body class="bg-gray-50">
     <!-- Navigation -->
-    <nav class="bg-white shadow-md sticky top-0 z-50">
+    <nav class="bg-white/90 backdrop-blur-md shadow-md sticky top-0 z-50 border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <div class="flex items-center">
@@ -81,7 +194,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-white mt-12">
+    <footer class="bg-gray-900 text-white mt-12 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <div>
