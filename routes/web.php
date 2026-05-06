@@ -9,12 +9,16 @@ use App\Http\Controllers\AddressController;
 use App\Http\Controllers\ReviewController;
 
 Route::get('/', function () {
+    return view('landing');
+})->name('landing');
+
+Route::get('/inicio', function () {
     $featured = \App\Models\Product::where('is_active', true)
         ->with('category')
         ->take(8)
         ->get();
     return view('welcome', compact('featured'));
-});
+})->name('home');
 
 // Rutas públicas
 Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
