@@ -7,14 +7,20 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\AddressController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\SuperAdminController;
 
 Route::get('/', function () {
+    return view('landing');
+})->name('landing');
+
+Route::get('/inicio', function () {
     $featured = \App\Models\Product::where('is_active', true)
         ->with('category')
         ->take(8)
         ->get();
     return view('welcome', compact('featured'));
-});
+})->name('home');
 
 // Rutas públicas
 Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
@@ -49,6 +55,14 @@ Route::middleware('auth')->group(function () {
     // Rutas de reseñas
     Route::post('/products/{product}/reviews', [ReviewController::class, 'store'])->name('reviews.store');
     Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
+});
+
+Route::middleware(['auth', 'role:admin,superadmin'])->group(function () {
+    Route::get('/admin', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+});
+
+Route::middleware(['auth', 'role:superadmin'])->group(function () {
+    Route::get('/superadmin', [SuperAdminController::class, 'dashboard'])->name('superadmin.dashboard');
 });
 
 require __DIR__.'/auth.php';
