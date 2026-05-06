@@ -19,7 +19,7 @@
 
     <!-- Product Details -->
     <div>
-        <p class="text-gray-500 mb-2">{{ $product->category->name }}</p>
+        <p class="text-gray-500 mb-2">{{ $product->category->name ?? 'Sin categoría' }}</p>
         <h1 class="text-4xl font-bold mb-4">{{ $product->name }}</h1>
         
         <!-- Rating -->

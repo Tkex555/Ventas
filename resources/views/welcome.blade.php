@@ -23,26 +23,24 @@
 <div class="mb-12">
     <h2 class="text-3xl font-bold mb-8">Productos Destacados</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        @if(isset($featured) && $featured->count() > 0)
-            @foreach($featured as $product)
-                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition">
-                    <img src="{{ $product->image_url ?? 'https://via.placeholder.com/300?text=Producto' }}" alt="{{ $product->name }}" class="w-full h-40 object-cover">
-                    <div class="p-4">
-                        <p class="text-sm text-gray-500">{{ $product->category->name }}</p>
-                        <h3 class="font-bold text-lg mb-2 line-clamp-2">{{ $product->name }}</h3>
-                        <p class="text-gray-600 text-sm line-clamp-2 mb-4">{{ $product->description }}</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-2xl font-bold text-blue-600">${{ number_format($product->price, 2) }}</span>
-                            <a href="{{ route('products.show', $product) }}" class="bg-blue-600 text-white px-3 py-2 rounded hover:bg-blue-700">
-                                <i class="fas fa-eye"></i>
-                            </a>
-                        </div>
+        @forelse($featured ?? [] as $product)
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition">
+                <img src="{{ $product->image_url ?? 'https://via.placeholder.com/300?text=Producto' }}" alt="{{ $product->name }}" class="w-full h-40 object-cover">
+                <div class="p-4">
+                    <p class="text-sm text-gray-500">{{ $product->category->name ?? 'Sin categoría' }}</p>
+                    <h3 class="font-bold text-lg mb-2 line-clamp-2">{{ $product->name }}</h3>
+                    <p class="text-gray-600 text-sm line-clamp-2 mb-4">{{ $product->description }}</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-blue-600">${{ number_format($product->price, 2) }}</span>
+                        <a href="{{ route('products.show', $product) }}" class="bg-blue-600 text-white px-3 py-2 rounded hover:bg-blue-700">
+                            <i class="fas fa-eye"></i>
+                        </a>
                     </div>
                 </div>
-            @endforeach
-        @else
+            </div>
+        @empty
             <p class="text-gray-500">No hay productos disponibles</p>
-        @endif
+        @endforelse
     </div>
 </div>
 

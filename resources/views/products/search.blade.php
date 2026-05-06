@@ -13,7 +13,7 @@
         <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition">
             <img src="{{ $product->image_url ?? 'https://via.placeholder.com/300' }}" alt="{{ $product->name }}" class="w-full h-48 object-cover">
             <div class="p-4">
-                <p class="text-sm text-gray-500 mb-1">{{ $product->category->name }}</p>
+                <p class="text-sm text-gray-500 mb-1">{{ $product->category->name ?? 'Sin categoría' }}</p>
                 <h3 class="font-bold text-lg mb-2 line-clamp-2">{{ $product->name }}</h3>
                 <p class="text-gray-600 text-sm line-clamp-3 mb-4">{{ $product->description }}</p>
                 

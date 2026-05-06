@@ -9,7 +9,11 @@ use App\Http\Controllers\AddressController;
 use App\Http\Controllers\ReviewController;
 
 Route::get('/', function () {
-    return view('welcome');
+    $featured = \App\Models\Product::where('is_active', true)
+        ->with('category')
+        ->take(8)
+        ->get();
+    return view('welcome', compact('featured'));
 });
 
 // Rutas públicas

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Tienda Online')</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 </head>
 <body class="bg-gray-50">
@@ -36,12 +37,12 @@
                                 </span>
                             @endif
                         </a>
-                        <div class="relative group">
+                        <div class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
                             <button class="text-gray-700 hover:text-blue-600 flex items-center space-x-2">
                                 <i class="fas fa-user"></i>
                                 <span>{{ auth()->user()->name }}</span>
                             </button>
-                            <div class="hidden group-hover:block absolute right-0 mt-2 w-48 bg-white border rounded-lg shadow-lg">
+                            <div x-show="open" x-transition class="absolute right-0 mt-1 w-48 bg-white border rounded-lg shadow-lg py-1" x-cloak>
                                 <a href="{{ route('orders.index') }}" class="block px-4 py-2 hover:bg-gray-100">Mis Órdenes</a>
                                 <a href="{{ route('addresses.index') }}" class="block px-4 py-2 hover:bg-gray-100">Mis Direcciones</a>
                                 <form action="{{ route('logout') }}" method="POST" class="block">

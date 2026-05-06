@@ -20,14 +20,14 @@
         <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition">
             <div class="relative">
                 <img src="{{ $product->image_url ?? 'https://via.placeholder.com/300' }}" alt="{{ $product->name }}" class="w-full h-48 object-cover">
-                @if($product->stock < $product->low_stock_alert)
+                @if($product->stock > 0 && $product->low_stock_alert && $product->stock < $product->low_stock_alert)
                     <div class="absolute top-2 right-2 bg-red-500 text-white px-3 py-1 rounded text-sm">
                         Stock bajo
                     </div>
                 @endif
             </div>
             <div class="p-4">
-                <p class="text-sm text-gray-500 mb-1">{{ $product->category->name }}</p>
+                <p class="text-sm text-gray-500 mb-1">{{ $product->category->name ?? 'Sin categoría' }}</p>
                 <h3 class="font-bold text-lg mb-2 line-clamp-2">{{ $product->name }}</h3>
                 <p class="text-gray-600 text-sm line-clamp-3 mb-4">{{ $product->description }}</p>
                 
